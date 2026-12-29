@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#140821">
+  <link rel="icon" href="data:,">
   <title>Para Aniely 💜 — Año Nuevo 2027</title>
   <style>
     :root {
@@ -181,28 +182,145 @@
       display: none;
       position: relative;
       z-index: 1;
-      max-width: 760px;
+      max-width: 860px;
       margin: 0 auto;
       padding: 12vh 24px 80px;
-      text-align: center;
     }
 
-    #main-content h2 {
-      margin: 0 0 18px;
+    .aniely-wrap {
+      --violet: #9b5de5;
+      --lavender: #d8b4fe;
+      --pearl: #faf5ff;
+      --gold: #f6d365;
+      --panel: rgba(34, 16, 56, .82);
+      display: grid;
+      gap: 24px;
+      color: var(--pearl);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+    }
+
+    .aniely-card {
+      padding: 28px 24px;
+      border: 1px solid rgba(216, 180, 254, .32);
+      border-radius: 22px;
+      background: var(--panel);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, .42);
+      backdrop-filter: blur(12px);
+    }
+
+    .aniely-hero h2 {
+      margin: 0 0 8px;
+      background: linear-gradient(90deg, var(--pearl), var(--lavender), var(--gold));
+      background-clip: text;
+      color: transparent;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+    }
+
+    .aniely-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0 12px;
+    }
+
+    .aniely-chip {
+      padding: 8px 16px;
+      border: 1px solid rgba(216, 180, 254, .45);
+      border-radius: 999px;
+      background: rgba(155, 93, 229, .22);
+      color: var(--pearl);
+      cursor: pointer;
+      font: inherit;
+      font-weight: 600;
+      letter-spacing: .04em;
+      transition: transform .15s ease, background .2s ease;
+    }
+
+    .aniely-chip:hover,
+    .aniely-chip.active {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #9b5de5, #7b2cbf);
+    }
+
+    .aniely-nick-note {
+      min-height: 28px;
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .aniely-timeline {
+      display: grid;
+      gap: 14px;
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .aniely-timeline li {
+      padding: 14px 16px;
+      border-left: 3px solid var(--lavender);
+      border-radius: 0 14px 14px 0;
+      background: rgba(255, 255, 255, .05);
+    }
+
+    .aniely-timeline strong {
+      display: block;
+      margin-bottom: 4px;
       color: var(--lavender);
-      font-size: clamp(2rem, 7vw, 3.5rem);
     }
 
-    #main-content p {
-      color: rgba(250, 245, 255, .92);
-      font-size: clamp(1.05rem, 3vw, 1.3rem);
-      line-height: 1.8;
+    .aniely-letter p + p { margin-top: 12px; }
+
+    .aniely-player {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
     }
 
-    .heart { color: #f9a8d4; font-size: 2.5rem; }
+    .aniely-btn {
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #9b5de5, #7b2cbf);
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+    }
+
+    .aniely-btn.gold {
+      background: linear-gradient(135deg, #f6d365, #fda085);
+      color: #1b0d2b;
+    }
+
+    .aniely-btn:focus-visible,
+    .aniely-chip:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .aniely-audio-note {
+      margin-top: 10px;
+      color: rgba(216, 180, 254, .8);
+      font-size: .82rem;
+    }
+
+    .aniely-toast {
+      margin-top: 12px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .aniely-final-card { text-align: center; }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; }
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
@@ -253,14 +371,62 @@
   </div>
 
   <main id="main-content" aria-live="polite">
-    <div class="badge">✨ Feliz Año Nuevo 2027 ✨</div>
-    <h2>¡Feliz Año Nuevo, Aniely! 💜</h2>
-    <p>
-      Que este nuevo año te regale momentos hermosos, sueños cumplidos y muchas
-      razones para sonreír. Gracias por hacer especial cada instante.
-    </p>
-    <p>Te deseo un año lleno de amor, alegría y toda la magia que mereces.</p>
-    <div class="heart" aria-hidden="true">💜</div>
+    <section class="aniely-wrap" aria-label="Sorpresa para Aniely">
+      <div class="aniely-card aniely-hero">
+        <h2>Feliz 2027, Aniely 💜</h2>
+        <p>Entre hortensias y recuerdos que no se apagan, este espacio se abrió solo para ti.</p>
+        <div class="aniely-chips" id="aniely-nicks">
+          <button type="button" class="aniely-chip active" data-msg="Porque eres mi hogar en cada conversación.">AMOR</button>
+          <button type="button" class="aniely-chip" data-msg="Donde miro cuando necesito calma y luz.">MI CIELO</button>
+          <button type="button" class="aniely-chip" data-msg="El detalle tierno que me cambia el día.">AMORCHITO</button>
+          <button type="button" class="aniely-chip" data-msg="Con esa presencia que nadie más imita.">MI CHULA</button>
+          <button type="button" class="aniely-chip" data-msg="La parte más dulce de mis planes.">MI NIÑA</button>
+          <button type="button" class="aniely-chip" data-msg="Mi corona favorita en este 2027.">MI PRINCESA</button>
+        </div>
+        <p class="aniely-nick-note" id="aniely-nick-note" aria-live="polite">Porque eres mi hogar en cada conversación.</p>
+      </div>
+
+      <div class="aniely-card">
+        <h3>Nuestra línea de tiempo</h3>
+        <ul class="aniely-timeline">
+          <li><strong>2 o 3 de marzo</strong>Cuando Raychell presentó a Aniely —su prima— y a la hermana de Raychell, marcando el inicio de todo.</li>
+          <li><strong>Primer abrazo cómodo</strong>El instante en que el silencio dejó de pesar y quedarse cerca se sintió natural.</li>
+          <li><strong>Primer beso (tras 3–4 minutos pensándolo)</strong>Entre nervios, miradas y esa pausa larga antes de dar el paso.</li>
+          <li><strong>Tres días bajo la lluvia y la mano sudada</strong>Recuerdos sin pose: mojados, reales y agarrados como si el mundo esperara.</li>
+          <li><strong>Dos meses sin vernos</strong>La distancia que probó que lo nuestro no era un impulso pasajero.</li>
+        </ul>
+      </div>
+
+      <div class="aniely-card">
+        <h3>Lo que siento por ti (sin filtros)</h3>
+        <p>No me enamoré de una versión perfecta ni ensayada; me quedé por cómo eres cuando dudas, cuando ríes y cuando nos toca esperar. Si el año trajo pausas, contigo cada regreso valió la pena.</p>
+      </div>
+
+      <div class="aniely-card aniely-letter">
+        <h3>Carta de fin de año</h3>
+        <p>Mi cielo, cerramos un ciclo con cicatrices suaves y certezas enormes. Gracias por cada mensaje a destiempo, por la paciencia en los días grises y por hacer que un simple “hola” siga sintiéndose nuevo.</p>
+        <p>En 2027 quiero más tardes sin prisa, más fotos que no necesiten filtro y la misma tranquilidad de saber que, pase lo que pase, sigo eligiéndote.</p>
+      </div>
+
+      <div class="aniely-card">
+        <h3>Vals en 3/4 (inspirado en Married Life)</h3>
+        <div class="aniely-player">
+          <button type="button" class="aniely-btn" id="aniely-play-waltz">Reproducir vals</button>
+          <button type="button" class="aniely-btn" id="aniely-stop-waltz">Detener</button>
+          <label class="aniely-btn" style="position:relative;overflow:hidden;">
+            Cargar MP3 local
+            <input type="file" id="aniely-mp3-input" accept="audio/mpeg,audio/*" style="position:absolute;inset:0;opacity:0;cursor:pointer;" aria-label="Seleccionar un archivo MP3">
+          </label>
+        </div>
+        <audio id="aniely-local-audio" controls style="display:none;width:100%;margin-top:12px;"></audio>
+        <p class="aniely-audio-note" id="aniely-audio-note" aria-live="polite">Sintetizador original en 3/4 inspirado en el clima de <em>Married Life</em> (no es una grabación oficial; si subes tu MP3, respeta los derechos de autor de la obra).</p>
+      </div>
+
+      <div class="aniely-card aniely-final-card">
+        <button type="button" class="aniely-btn gold" id="aniely-final-btn">¡Feliz 2027, Aniely!</button>
+        <p class="aniely-toast" id="aniely-toast" aria-live="polite"></p>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -386,6 +552,94 @@
       } else {
         message.textContent = "Esa no es la fecha correcta, mi amor 💜";
       }
+    });
+
+    const chips = document.querySelectorAll("#aniely-nicks .aniely-chip");
+    const nicknameNote = document.getElementById("aniely-nick-note");
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((item) => item.classList.remove("active"));
+        chip.classList.add("active");
+        nicknameNote.textContent = chip.dataset.msg || "";
+      });
+    });
+
+    document.getElementById("aniely-final-btn").addEventListener("click", () => {
+      document.getElementById("aniely-toast").textContent =
+        "Por todo lo que ya vivimos y por lo que empieza hoy, Feliz 2027 💜";
+    });
+
+    let audioContext = null;
+    let waltzTimer = null;
+    let beat = 0;
+    let localAudioUrl = null;
+    const motif = [392.0, 493.88, 587.33, 659.25, 587.33, 493.88, 440.0, 523.25, 659.25, 587.33, 493.88, 392.0];
+    const localAudio = document.getElementById("aniely-local-audio");
+    const mp3Input = document.getElementById("aniely-mp3-input");
+    const audioNote = document.getElementById("aniely-audio-note");
+
+    function playWaltzBeat() {
+      const now = audioContext.currentTime;
+      const beatInBar = beat % 3;
+      const frequency = motif[beat % motif.length];
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      oscillator.type = beatInBar === 0 ? "triangle" : "sine";
+      oscillator.frequency.setValueAtTime(beatInBar === 0 ? frequency * 0.5 : frequency, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(beatInBar === 0 ? 0.08 : 0.045, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.52);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(now);
+      oscillator.stop(now + 0.55);
+      beat += 1;
+    }
+
+    document.getElementById("aniely-play-waltz").addEventListener("click", async () => {
+      localAudio.pause();
+      const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextConstructor) {
+        audioNote.textContent = "Este navegador no permite reproducir el vals sintetizado.";
+        return;
+      }
+
+      try {
+        if (!audioContext) audioContext = new AudioContextConstructor();
+        if (audioContext.state === "suspended") await audioContext.resume();
+        if (waltzTimer) return;
+        audioNote.textContent = "Vals sintetizado reproduciéndose.";
+        playWaltzBeat();
+        waltzTimer = window.setInterval(playWaltzBeat, 560);
+      } catch (error) {
+        audioNote.textContent = "No se pudo iniciar el audio. Revisa los permisos del navegador.";
+        console.error("No se pudo iniciar el vals:", error);
+      }
+    });
+
+    document.getElementById("aniely-stop-waltz").addEventListener("click", () => {
+      window.clearInterval(waltzTimer);
+      waltzTimer = null;
+      localAudio.pause();
+      audioNote.textContent = "Audio detenido.";
+    });
+
+    mp3Input.addEventListener("change", (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      window.clearInterval(waltzTimer);
+      waltzTimer = null;
+      if (localAudioUrl) URL.revokeObjectURL(localAudioUrl);
+      localAudioUrl = URL.createObjectURL(file);
+      localAudio.src = localAudioUrl;
+      localAudio.style.display = "block";
+      localAudio.play().then(() => {
+        audioNote.textContent = `Reproduciendo ${file.name}.`;
+      }).catch((error) => {
+        audioNote.textContent = "No se pudo reproducir el archivo. Prueba con otro MP3.";
+        console.error("No se pudo reproducir el archivo de audio:", error);
+      });
     });
 
     drawPetals();
