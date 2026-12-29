@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#140821">
+  <title>Para Aniely 💜 — Año Nuevo 2027</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-dark: #140821;
+      --violet: #9b5de5;
+      --lavender: #d8b4fe;
+      --pearl: #faf5ff;
+      --gold: #f6d365;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background: radial-gradient(circle at top, #3b1c63 0%, var(--bg-dark) 75%);
+      color: var(--pearl);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(155, 93, 229, .28), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(216, 180, 254, .2), transparent 45%),
+        linear-gradient(160deg, #1b0d2b, #2d1647 50%, #140821);
+      transition: opacity .7s ease, visibility .7s ease;
+    }
+
+    #lock-screen.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .hydrangea {
+      position: fixed;
+      width: 180px;
+      height: 180px;
+      opacity: .45;
+      pointer-events: none;
+      filter: drop-shadow(0 0 20px rgba(155, 93, 229, .5));
+    }
+    .hydrangea.tl { top: -25px; left: -25px; }
+    .hydrangea.br { right: -25px; bottom: -25px; transform: rotate(180deg); }
+
+    .lock-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      padding: 36px 28px;
+      border: 1px solid rgba(216, 180, 254, .35);
+      border-radius: 24px;
+      background: rgba(29, 14, 46, .84);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .55), 0 0 40px rgba(155, 93, 229, .25);
+      text-align: center;
+      backdrop-filter: blur(14px);
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 6px 14px;
+      border: 1px solid rgba(216, 180, 254, .35);
+      border-radius: 999px;
+      background: rgba(155, 93, 229, .22);
+      color: var(--lavender);
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      background: linear-gradient(90deg, var(--pearl), var(--lavender), var(--gold));
+      background-clip: text;
+      color: transparent;
+      font-size: 2rem;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      color: rgba(250, 245, 255, .85);
+      font-size: .96rem;
+      line-height: 1.5;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .time-box {
+      padding: 14px 6px;
+      border: 1px solid rgba(216, 180, 254, .28);
+      border-radius: 14px;
+      background: rgba(155, 93, 229, .18);
+    }
+
+    .time-box span {
+      display: block;
+      color: var(--pearl);
+      font-size: 1.6rem;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    .time-box small {
+      color: var(--lavender);
+      font-size: .7rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .unlock-form { display: flex; flex-direction: column; gap: 10px; }
+    .unlock-form label { color: var(--lavender); font-size: .85rem; }
+
+    .unlock-form input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid rgba(216, 180, 254, .35);
+      border-radius: 12px;
+      outline: none;
+      background: rgba(255, 255, 255, .08);
+      color: var(--pearl);
+      font: inherit;
+      text-align: center;
+    }
+
+    .unlock-form input:focus-visible,
+    .unlock-form button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .unlock-form button {
+      padding: 12px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #9b5de5, #7b2cbf);
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 600;
+    }
+
+    .msg {
+      min-height: 20px;
+      margin-top: 4px;
+      color: #f9a8d4;
+      font-size: .86rem;
+    }
+
+    #main-content {
+      display: none;
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12vh 24px 80px;
+      text-align: center;
+    }
+
+    #main-content h2 {
+      margin: 0 0 18px;
+      color: var(--lavender);
+      font-size: clamp(2rem, 7vw, 3.5rem);
+    }
+
+    #main-content p {
+      color: rgba(250, 245, 255, .92);
+      font-size: clamp(1.05rem, 3vw, 1.3rem);
+      line-height: 1.8;
+    }
+
+    .heart { color: #f9a8d4; font-size: 2.5rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <div id="lock-screen">
+    <svg class="hydrangea tl" viewBox="0 0 200 200" aria-hidden="true">
+      <g fill="#c084fc">
+        <circle cx="70" cy="70" r="22" opacity=".8"/>
+        <circle cx="105" cy="55" r="20" opacity=".7"/>
+        <circle cx="55" cy="105" r="20" opacity=".75"/>
+        <circle cx="95" cy="95" r="24" opacity=".9"/>
+        <circle cx="130" cy="85" r="18" opacity=".65"/>
+        <circle cx="85" cy="130" r="18" opacity=".65"/>
+      </g>
+    </svg>
+    <svg class="hydrangea br" viewBox="0 0 200 200" aria-hidden="true">
+      <g fill="#a855f7">
+        <circle cx="70" cy="70" r="22" opacity=".8"/>
+        <circle cx="105" cy="55" r="20" opacity=".7"/>
+        <circle cx="55" cy="105" r="20" opacity=".75"/>
+        <circle cx="95" cy="95" r="24" opacity=".9"/>
+        <circle cx="130" cy="85" r="18" opacity=".65"/>
+        <circle cx="85" cy="130" r="18" opacity=".65"/>
+      </g>
+    </svg>
+
+    <section class="lock-card" aria-labelledby="page-title">
+      <div class="badge">🔒 Sorpresa de Año Nuevo</div>
+      <h1 id="page-title">Para ti, Aniely 💜</h1>
+      <p class="subtitle">
+        Se abrirá el <strong>1 de enero de 2027 a las 12:00 AM</strong> (hora de Panamá).
+      </p>
+      <div class="countdown" aria-label="Cuenta regresiva">
+        <div class="time-box"><span id="days">00</span><small>Días</small></div>
+        <div class="time-box"><span id="hours">00</span><small>Horas</small></div>
+        <div class="time-box"><span id="minutes">00</span><small>Min</small></div>
+        <div class="time-box"><span id="seconds">00</span><small>Seg</small></div>
+      </div>
+      <form class="unlock-form" id="unlock-form">
+        <label for="secret-date">Fecha secreta (d/m/aaaa)</label>
+        <input id="secret-date" name="secret-date" type="text" placeholder="Ej: 9/7/2026" autocomplete="off" aria-describedby="msg">
+        <button type="submit">Desbloquear sorpresa ✨</button>
+        <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </div>
+
+  <main id="main-content" aria-live="polite">
+    <div class="badge">✨ Feliz Año Nuevo 2027 ✨</div>
+    <h2>¡Feliz Año Nuevo, Aniely! 💜</h2>
+    <p>
+      Que este nuevo año te regale momentos hermosos, sueños cumplidos y muchas
+      razones para sonreír. Gracias por hacer especial cada instante.
+    </p>
+    <p>Te deseo un año lleno de amor, alegría y toda la magia que mereces.</p>
+    <div class="heart" aria-hidden="true">💜</div>
+  </main>
+
+  <script>
+    "use strict";
+
+    const targetTime = Date.UTC(2027, 0, 1, 5, 0, 0);
+    const secretDate = "09/07/2026";
+    const canvas = document.getElementById("petals-canvas");
+    const context = canvas.getContext("2d");
+    const petals = [];
+    const colors = ["#d8b4fe", "#c084fc", "#e9d5ff", "#a855f7", "#faf5ff"];
+    let width = 0;
+    let height = 0;
+    let countdownInterval;
+
+    function resizeCanvas() {
+      const ratio = window.devicePixelRatio || 1;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 45; i += 1) {
+      petals.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: 6 + Math.random() * 8,
+        speedY: 0.7 + Math.random() * 1.3,
+        speedX: (Math.random() - 0.5) * 0.7,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.03,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        opacity: 0.45 + Math.random() * 0.45
+      });
+    }
+
+    function drawPetals() {
+      context.clearRect(0, 0, width, height);
+      for (const petal of petals) {
+        context.save();
+        context.translate(petal.x, petal.y);
+        context.rotate(petal.angle);
+        context.globalAlpha = petal.opacity;
+        context.fillStyle = petal.color;
+        context.beginPath();
+        context.ellipse(0, 0, petal.size, petal.size * 0.65, 0, 0, Math.PI * 2);
+        context.fill();
+        context.restore();
+
+        petal.y += petal.speedY;
+        petal.x += petal.speedX + Math.sin(petal.angle) * 0.3;
+        petal.angle += petal.spin;
+        if (petal.y > height + 20) {
+          petal.y = -20;
+          petal.x = Math.random() * width;
+        }
+      }
+      window.requestAnimationFrame(drawPetals);
+    }
+
+    function revealSurprise() {
+      document.getElementById("main-content").style.display = "block";
+      document.getElementById("lock-screen").classList.add("unlocked");
+      window.setTimeout(() => {
+        document.getElementById("main-content").scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    }
+
+    function updateCountdown() {
+      const remaining = Math.max(0, targetTime - Date.now());
+      const values = {
+        days: Math.floor(remaining / 86400000),
+        hours: Math.floor((remaining % 86400000) / 3600000),
+        minutes: Math.floor((remaining % 3600000) / 60000),
+        seconds: Math.floor((remaining % 60000) / 1000)
+      };
+
+      for (const [unit, value] of Object.entries(values)) {
+        document.getElementById(unit).textContent = String(value).padStart(2, "0");
+      }
+
+      if (remaining === 0) {
+        window.clearInterval(countdownInterval);
+        revealSurprise();
+      }
+    }
+
+    function normalizeDate(value) {
+      const match = value.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (!match) return null;
+
+      const day = Number(match[1]);
+      const month = Number(match[2]);
+      const year = Number(match[3]);
+      const parsed = new Date(0);
+      parsed.setUTCFullYear(year, month - 1, day);
+      parsed.setUTCHours(0, 0, 0, 0);
+
+      if (
+        parsed.getUTCFullYear() !== year ||
+        parsed.getUTCMonth() !== month - 1 ||
+        parsed.getUTCDate() !== day
+      ) {
+        return null;
+      }
+
+      return `${String(day).padStart(2, "0")}/${String(month).padStart(2, "0")}/${year}`;
+    }
+
+    document.getElementById("unlock-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const message = document.getElementById("msg");
+      const enteredDate = normalizeDate(document.getElementById("secret-date").value);
+
+      if (enteredDate === secretDate) {
+        message.textContent = "";
+        revealSurprise();
+      } else {
+        message.textContent = "Esa no es la fecha correcta, mi amor 💜";
+      }
+    });
+
+    drawPetals();
+    countdownInterval = window.setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
